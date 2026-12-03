@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>body{font:18px -apple-system,system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#fff;color:#111}a{display:block;margin:14px auto;max-width:320px;padding:16px;border-radius:12px;background:#6b4fd8;color:#fff;text-decoration:none}a+a{background:#e8e8ed;color:#111}p{max-width:420px;margin:0 auto 24px}small{display:block;max-width:420px;margin:28px auto 0;color:#777;font-size:14px}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}a+a{background:#2c2c2e;color:#eee}}</style>
+<p id="n">Opening in Obsidian…</p>
+<a id="s">Sync, then open</a>
+<a id="o">Open without syncing</a>
+<small>The note's location sits after the # in this address. Browsers never send that part to any server, so nothing outside your phone sees which note you open.</small>
+<script>
+var h=location.hash.slice(1),t;try{t=decodeURIComponent(h)}catch(e){t=h}
+var i=t.indexOf('/'),v=t.slice(0,i),f=t.slice(i+1).replace(/\.md$/,'');
+var o='obsidian://open?vault='+encodeURIComponent(v)+'&file='+encodeURIComponent(f);
+var s='shortcuts://x-callback-url/run-shortcut?name=Pull%20Obsidian%20Vault&x-success='+encodeURIComponent(o);
+document.getElementById('n').textContent=i>0?f.split('/').pop():'No note in this link.';
+document.getElementById('s').href=s;document.getElementById('o').href=o;
+if(i>0)location.replace(s);
+</script>
